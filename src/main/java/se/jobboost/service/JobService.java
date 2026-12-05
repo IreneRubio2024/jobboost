@@ -24,10 +24,10 @@ public class JobService {
         this.jobTechClient = jobTechClient;
     }
 
-    public List<JobAdDto> search(String query, int limit) {
+    public List<JobAdDto> search(String query, int limit, String city) {
         int safeLimit = Math.max(MIN_LIMIT, Math.min(limit, MAX_LIMIT));
 
-        JobTechSearchResponse response = jobTechClient.search(query, safeLimit);
+        JobTechSearchResponse response = jobTechClient.search(query, safeLimit, city);
         if (response == null || response.hits() == null) {
             return List.of();
         }

@@ -19,11 +19,12 @@ public class JobTechClient {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 
-    public JobTechSearchResponse search(String query, int limit) {
+    public JobTechSearchResponse search(String query, int limit, String city) {
+        String fullQuery = city == null || city.isBlank() ? query : query + " " + city;
         return restClient.get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/search")
-                        .queryParam("q", query)
+                        .queryParam("q", fullQuery)
                         .queryParam("limit", limit)
                         .build())
                 .accept(MediaType.APPLICATION_JSON)

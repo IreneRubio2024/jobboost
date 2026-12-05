@@ -10,7 +10,7 @@ import se.jobboost.service.JobService;
 import java.util.List;
 
 /**
- * GET /api/jobs?q=frontend&limit=20
+ * GET /api/jobs?q=frontend&limit=20&city=Stockholm
  */
 @RestController
 @RequestMapping("/api/jobs")
@@ -24,7 +24,9 @@ public class JobController {
 
     @GetMapping
     public List<JobAdDto> search(@RequestParam(defaultValue = "frontend") String q,
-                                 @RequestParam(defaultValue = "20") int limit) {
-        return jobService.search(q, limit);
+                                 @RequestParam(defaultValue = "20") int limit,
+                                 @RequestParam(name = "city", required = false) String city) {
+        return jobService.search(q, limit, city);
     }
 }
+

@@ -36,10 +36,10 @@ class JobServiceTest {
                 new WorkplaceAddress("Stockholm"),
                 "2026-12-03T10:15:00",
                 "https://arbetsformedlingen.se/platsbanken/annonser/123");
-        when(jobTechClient.search("frontend", 20))
+        when(jobTechClient.search("frontend", 20, null))
                 .thenReturn(new JobTechSearchResponse(List.of(hit)));
 
-        List<JobAdDto> result = jobService.search("frontend", 20);
+        List<JobAdDto> result = jobService.search("frontend", 20, null);
 
         assertThat(result).containsExactly(new JobAdDto(
                 "123",
@@ -53,10 +53,10 @@ class JobServiceTest {
     @Test
     void handlesMissingEmployerAndAddress() {
         Hit hit = new Hit("1", "Utvecklare", null, null, null, null);
-        when(jobTechClient.search("java", 20))
+        when(jobTechClient.search("java", 20, null))
                 .thenReturn(new JobTechSearchResponse(List.of(hit)));
 
-        JobAdDto dto = jobService.search("java", 20).get(0);
+        JobAdDto dto = jobService.search("java", 20, null).get(0);
 
         assertThat(dto.company()).isNull();
         assertThat(dto.city()).isNull();
@@ -64,17 +64,17 @@ class JobServiceTest {
 
     @Test
     void returnsEmptyListWhenResponseIsNull() {
-        when(jobTechClient.search("java", 20)).thenReturn(null);
+        when(jobTechClient.search("java", 20, null)).thenReturn(null);
 
-        assertThat(jobService.search("java", 20)).isEmpty();
+        assertThat(jobService.search("java", 20, null)).isEmpty();
     }
 
     @Test
     void clampsLimitToAllowedRange() {
-        when(jobTechClient.search("java", 100)).thenReturn(new JobTechSearchResponse(List.of()));
+        when(jobTechClient.search("java", 100, null)).thenReturn(new JobTechSearchResponse(List.of()));
 
-        jobService.search("java", 5000);
+        jobService.search("java", 5000, null);
 
-        verify(jobTechClient).search("java", 100);
+        verify(jobTechClient).search("java", 100, null);
     }
 }

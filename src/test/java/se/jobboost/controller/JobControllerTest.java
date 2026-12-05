@@ -26,7 +26,7 @@ class JobControllerTest {
 
     @Test
     void returnsJobsAsJson() throws Exception {
-        when(jobService.search("java", 20)).thenReturn(List.of(
+        when(jobService.search("java", 20, null)).thenReturn(List.of(
                 new JobAdDto("1", "Javautvecklare", "Exempel AB", "Stockholm", "2026-12-03", "https://example.com")));
 
         mockMvc.perform(get("/api/jobs").param("q", "java"))
