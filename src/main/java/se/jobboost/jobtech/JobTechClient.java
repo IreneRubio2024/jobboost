@@ -31,4 +31,15 @@ public class JobTechClient {
                 .retrieve()
                 .body(JobTechSearchResponse.class);
     }
+
+    public JobTechAdResponse getAd(String id) {
+    return restClient.get()
+            .uri("/ad/{id}", id)
+            .accept(MediaType.APPLICATION_JSON)
+            .retrieve()
+            .body(JobTechAdResponse.class);
+}
+
+
+
 }
