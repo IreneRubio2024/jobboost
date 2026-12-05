@@ -26,6 +26,7 @@ public class JobTechClient {
                         .path("/search")
                         .queryParam("q", fullQuery)
                         .queryParam("limit", limit)
+                        .queryParam("sort", "pubdate-desc") // newest ads first
                         .build())
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
