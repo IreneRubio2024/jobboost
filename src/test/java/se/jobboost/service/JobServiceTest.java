@@ -77,4 +77,13 @@ class JobServiceTest {
 
         verify(jobTechClient).search("java", 100, null);
     }
+
+
+    @Test void passesCityParameterToJobTechClient() {
+        when(jobTechClient.search("java", 20, "Stockholm")).thenReturn(new JobTechSearchResponse(List.of()));
+
+        jobService.search("java", 20, "Stockholm");
+
+        verify(jobTechClient).search("java", 20, "Stockholm");
+    }
 }
