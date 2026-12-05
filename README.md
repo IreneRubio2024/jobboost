@@ -18,6 +18,26 @@ Kör testerna:
 mvn test
 ```
 
+## Databas
+
+### Varför H2 just nu?
+Projektet använder **H2**, en databas som körs inuti applikationen. Det är ett medvetet val i det här skedet:
+
+- **Inget att installera** – den som klonar repot kan köra `mvn spring-boot:run` direkt, utan Docker eller en separat databasserver.
+- **Snabba och enkla tester** – testerna kör mot en ren databas varje gång.
+- **Fokus på det viktiga först** – domänmodell, REST API, tester och CI.
+
+Eftersom all databasåtkomst går via **JPA** (`@Entity`, `JpaRepository`) är koden inte bunden till H2. Att byta databas påverkar bara beroenden och konfiguration, inte entiteter, repositories, services eller controllers.
+
+### Plan: PostgreSQL
+Nästa steg är att lägga till **PostgreSQL** som produktionslik databas:
+
+1. **PostgreSQL via Docker Compose** – en `docker-compose.yml` som startar databasen lokalt.
+2. **Spring-profiler** – `dev` med H2 (standard, inget att installera) och `prod` med PostgreSQL.
+3. **Flyway-migreringar** – tabellerna definieras i versionerade SQL-filer (`V1__create_favorite.sql` …) i stället för att genereras automatiskt, och `ddl-auto` sätts till `validate`.
+
+Målet är att projektet ska fortsätta gå att starta med ett kommando, samtidigt som det visar hur databasen hanteras i en riktig produktionsmiljö.
+
 ## API
 | Metod | Endpoint | Beskrivning |
 |---|---|---|
