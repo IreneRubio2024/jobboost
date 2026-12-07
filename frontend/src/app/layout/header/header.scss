@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+.top-bar {
+  height: 6px;
+  background: var(--gradient-bar);
+}
+
+.header {
+  padding-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 16px 16px 16px 5px; /* burbuja de diálogo */
+  background: var(--gradient-logo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+  font-weight: 600;
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+
+    &.active {
+      color: var(--text);
+      border-bottom-color: var(--violet-600);
+    }
+  }
+}

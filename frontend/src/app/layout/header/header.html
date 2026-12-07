@@ -1,0 +1,20 @@
+<div class="top-bar" aria-hidden="true"></div>
+
+<header class="header container">
+  <a routerLink="/" class="logo">
+    <span class="logo-mark">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
+        <path d="M12 3c.7 4.6 3.2 7.1 8 8-4.8.9-7.3 3.4-8 8-.7-4.6-3.2-7.1-8-8 4.8-.9 7.3-3.4 8-8Z" fill="#fff" />
+      </svg>
+    </span>
+    <span class="logo-text">JobBoost</span>
+  </a>
+
+  <nav aria-label="Huvudmeny" class="nav">
+    <a routerLink="/" routerLinkActive="active" ariaCurrentWhenActive="page"
+       [routerLinkActiveOptions]="{ exact: true }">Sök jobb</a>
+    <a routerLink="/favorites" routerLinkActive="active" ariaCurrentWhenActive="page">
+      Mina favoriter
+    </a>
+  </nav>
+</header>
