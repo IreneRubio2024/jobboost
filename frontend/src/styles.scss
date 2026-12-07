@@ -1,1 +1,146 @@
 /* You can add global styles to this file, and also import other style files */
+/* ===== Diseño V5: Lavendel & persika ===== */
+:root {
+  /* Colors */
+  --violet-700: #6d28d9;
+  --violet-600: #7c3aed;
+  --violet-500: #8b5cf6;
+  --violet-300: #c4b5fd;
+  --violet-100: #ede5ff;
+  --orange-700: #c2410c;
+  --orange-600: #ea580c;
+  --orange-500: #f97316;
+  --orange-400: #fb923c;
+
+  --text: #2a1a3d;
+  --text-muted: #66597a;
+  --placeholder: #8b839c;
+  --line: #e2d9f0;
+  --line-soft: #eee8f5;
+  --bg: #ffffff;
+
+  /* Gradients */
+  --gradient: linear-gradient(90deg, var(--violet-600), var(--orange-600));
+  --gradient-bar: linear-gradient(90deg, var(--violet-500), var(--orange-400));
+  --gradient-logo: linear-gradient(135deg, var(--violet-700), var(--orange-500));
+
+  /* Sizes and spacing */
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --max-width: 1040px;
+  --pad-x: 32px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--violet-600);
+  &:hover { color: var(--orange-700); }
+}
+
+/* Focus visible for keyboard navigation (accessibility) */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--violet-300);
+  outline-offset: 3px;
+}
+
+/* ===== reusables ===== */
+
+/* centre container */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--pad-x);
+}
+
+/* Text */
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botón principal con forma de píldora */
+.btn-primary {
+  height: 56px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 19px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  &:hover { opacity: 0.9; }
+  &:disabled { opacity: 0.5; cursor: default; }
+}
+
+/* only inferior line */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  input {
+    height: 52px;
+    border: 0;
+    border-bottom: 2px solid var(--line);
+    padding: 0;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    background: transparent;
+
+    &::placeholder { color: var(--placeholder); }
+    &:focus {
+      outline: none;
+      border-bottom-color: var(--violet-600);
+    }
+  }
+}
+
+/* Add button */
+.save-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--violet-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg { fill: none; stroke: var(--violet-600); }
+
+  &[aria-pressed='true'] {
+    background: linear-gradient(135deg, var(--violet-600), var(--orange-600));
+    svg { fill: #fff; stroke: #fff; }
+  }
+}
