@@ -3,10 +3,20 @@
     <h3 class="title">{{ job().title }}</h3>
     <p class="meta">{{ job().company }} · {{ job().city }}</p>
     <p class="date">Publicerad {{ job().published }}</p>
-    <a class="link" [href]="job().url" target="_blank" rel="noopener">Visa annons</a>
+    @if (job().url) {
+      <a class="link" [href]="job().url" target="_blank" rel="noopener">Visa annons</a>
+    }
   </div>
 
-  <button class="save-btn" type="button" aria-pressed="false" aria-label="Spara annons">
+  <button
+    class="save-btn"
+    type="button"
+    [attr.aria-pressed]="saved()"
+    [attr.aria-label]="saved() ? 'Ta bort från favoriter' : 'Spara annons'"
+    [attr.title]="saved() ? 'Ta bort från favoriter' : 'Spara annons'"
+    [disabled]="busy()"
+    (click)="toggle()"
+  >
     <svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2">
       <path d="M6 3h12v18l-6-4-6 4V3Z" />
     </svg>
