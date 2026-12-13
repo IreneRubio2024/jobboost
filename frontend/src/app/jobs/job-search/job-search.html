@@ -1,21 +1,31 @@
 <main class="container">
-  <form class="search-form" (submit)="onSubmit($event, q.value, city.value)">
+  <form class="search-form" (submit)="onSubmit($event, qInput.value, cityInput.value)">
     <div class="field">
       <label for="q">Sök jobb</label>
-      <input #q id="q" type="text" placeholder="t.ex. frontend" value="frontend" />
+      <input #qInput id="q" type="text" placeholder="t.ex. frontend" [value]="query()" />
     </div>
 
     <div class="field">
       <label for="city">Ort</label>
-      <input #city id="city" type="text" placeholder="t.ex. Stockholm" />
+      <input #cityInput id="city" type="text" placeholder="t.ex. Stockholm" [value]="city()" />
     </div>
 
-    <button class="btn-primary" type="submit">Sök</button>
+    <button class="btn-primary" type="submit" [disabled]="loading()">Sök</button>
   </form>
 
-  <div class="results">
-    @for (job of jobs(); track job.id) {
-      <app-job-card [job]="job" />
+  <div class="results" aria-live="polite">
+    @if (loading()) {
+      <p class="empty">Söker annonser…</p>
+    } @else if (error()) {
+      <p class="empty">Något gick fel. Försök igen.</p>
+    } @else if (!searched()) {
+      <p class="empty">Sök efter ett jobb för att se annonser.</p>
+    } @else {
+      @for (job of jobs(); track job.id) {
+        <app-job-card [job]="job" />
+      } @empty {
+        <p class="empty">Inga annonser hittades för "{{ query() }}".</p>
+      }
     }
   </div>
 </main>

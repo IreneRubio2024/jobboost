@@ -11,20 +11,38 @@ import { JobCard } from '../job-card/job-card';
 })
 export class JobSearch {
   private jobService = inject(JobService);
-  jobs = signal<JobAd[]>([]);
 
-  constructor() {
-    this.search('frontend');
-  }
+  jobs = signal<JobAd[]>([]);
+  query = signal('');
+  city = signal('');
+  loading = signal(false);
+  error = signal(false);
+  searched = signal(false);
 
   search(q: string, city?: string) {
-    this.jobService.search(q, city || undefined).subscribe((results) => {
-      this.jobs.set(results);
+    this.query.set(q);
+    this.city.set(city ?? '');
+    this.loading.set(true);
+    this.error.set(false);
+    this.searched.set(true);
+
+    this.jobService.search(q, city || undefined).subscribe({
+      next: (results) => {
+        this.jobs.set(results);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.jobs.set([]);
+        this.error.set(true);
+        this.loading.set(false);
+      },
     });
   }
 
   onSubmit(event: Event, q: string, city: string) {
     event.preventDefault();
-    this.search(q.trim() || 'frontend', city.trim());
+    const query = q.trim();
+    if (!query) return;
+    this.search(query, city.trim());
   }
 }
