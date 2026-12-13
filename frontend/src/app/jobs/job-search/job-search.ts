@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { JobService } from '../job.service';
 import { JobAd } from '../job.model';
+import { JobCard } from '../job-card/job-card';
 
 @Component({
-  imports: [],
+  imports: [JobCard],
   selector: 'app-job-search',
   styleUrl: './job-search.scss',
   templateUrl: './job-search.html',

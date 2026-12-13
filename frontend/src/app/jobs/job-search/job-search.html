@@ -1,3 +1,5 @@
-@for (job of jobs(); track job.id) {
-  <p>{{ job.title }}</p>
-}
+<main class="container">
+  @for (job of jobs(); track job.id) {
+    <app-job-card [job]="job" />
+  }
+</main>
