@@ -1,5 +1,21 @@
 <main class="container">
-  @for (job of jobs(); track job.id) {
-    <app-job-card [job]="job" />
-  }
+  <form class="search-form" (submit)="onSubmit($event, q.value, city.value)">
+    <div class="field">
+      <label for="q">Sök jobb</label>
+      <input #q id="q" type="text" placeholder="t.ex. frontend" value="frontend" />
+    </div>
+
+    <div class="field">
+      <label for="city">Ort</label>
+      <input #city id="city" type="text" placeholder="t.ex. Stockholm" />
+    </div>
+
+    <button class="btn-primary" type="submit">Sök</button>
+  </form>
+
+  <div class="results">
+    @for (job of jobs(); track job.id) {
+      <app-job-card [job]="job" />
+    }
+  </div>
 </main>

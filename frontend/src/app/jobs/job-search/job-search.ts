@@ -14,8 +14,17 @@ export class JobSearch {
   jobs = signal<JobAd[]>([]);
 
   constructor() {
-    this.jobService.search('frontend').subscribe((results) => {
+    this.search('frontend');
+  }
+
+  search(q: string, city?: string) {
+    this.jobService.search(q, city || undefined).subscribe((results) => {
       this.jobs.set(results);
     });
+  }
+
+  onSubmit(event: Event, q: string, city: string) {
+    event.preventDefault();
+    this.search(q.trim() || 'frontend', city.trim());
   }
 }
